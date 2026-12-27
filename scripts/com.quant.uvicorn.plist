@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.quant.uvicorn</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__PYTHON__</string>
+        <string>-m</string>
+        <string>uvicorn</string>
+        <string>server.main:app</string>
+        <string>--host</string>
+        <string>__BIND_HOST__</string>
+        <string>--port</string>
+        <string>__PORT__</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__PROJECT_ROOT__</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>__PYTHON_DIR__:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+        <key>PYTHONPATH</key>
+        <string>__PROJECT_ROOT__</string>
+        <!-- 子进程回测使用的 Python 解释器（不设时 server/config.py 默认用运行 server 的那个） -->
+        <key>PYTHON_PATH</key>
+        <string>__PYTHON__</string>
+        <!-- LAN/Tailnet 鉴权 Token，由 quant.sh install 注入（env > 已装 plist 旧值 >
+             scripts/.quant_token > 自动生成）。模板保留占位符，不提交真实 token。 -->
+        <key>QUANT_API_TOKEN</key>
+        <string>__QUANT_API_TOKEN__</string>
+        <!-- 注册邀请码（短码，便于手输），由 quant.sh install 注入并打印。
+             env QUANT_INVITE_CODE > 已装 plist 旧值 > scripts/.quant_invite > 自动生成 8 位。 -->
+        <key>QUANT_INVITE_CODE</key>
+        <string>__QUANT_INVITE_CODE__</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <key>StandardOutPath</key>
+    <string>__LOG_DIR__/uvicorn.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG_DIR__/uvicorn.log</string>
+
+    <key>ProcessType</key>
+    <string>Interactive</string>
+</dict>
+</plist>

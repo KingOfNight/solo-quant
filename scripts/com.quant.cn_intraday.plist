@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.quant.cn_intraday</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__PYTHON__</string>
+        <string>-u</string>
+        <string>crawler/core/scheduler.py</string>
+        <string>--once</string>
+        <string>--task</string>
+        <string>cn_intraday</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__PROJECT_ROOT__</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>__PYTHON_DIR__:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+        <key>PYTHONPATH</key>
+        <string>__PROJECT_ROOT__</string>
+    </dict>
+
+    <!-- 每天 15:40（A 股 15:00 收盘后）采集分钟线。sina 分钟为滚动窗口、错过即永久丢失，
+         故用 launchd 独立触发：不依赖常驻 scheduler 进程、崩溃也不影响；休眠错过则
+         下次唤醒补跑（launchd 会合并错过的计划）。注意 launchd 本身不唤醒机器，要 15:40
+         准点执行需配合 pmset 唤醒或禁止休眠。一次性任务（采完即退），无 KeepAlive。 -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>15</integer>
+        <key>Minute</key>
+        <integer>40</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>__LOG_DIR__/cn_intraday.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG_DIR__/cn_intraday.log</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>Nice</key>
+    <integer>5</integer>
+</dict>
+</plist>

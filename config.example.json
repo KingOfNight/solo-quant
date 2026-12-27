@@ -1,0 +1,6 @@
+{
+  "telegram": {
+    "bot_token": "<BotFather 给的 token>",
+    "chat_id": "<接收消息的 chat id>"
+  }
+}
